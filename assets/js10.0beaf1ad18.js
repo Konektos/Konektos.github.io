@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById('ialb'),t=0;if(!b)return;addEventListener('scroll',function(){if(innerWidth>600)return;b.classList.add('scr');clearTimeout(t);t=setTimeout(function(){b.classList.remove('scr')},900)},{passive:true})})();

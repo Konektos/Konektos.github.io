@@ -1,0 +1,1 @@
+var EARTH="/tex/earth.webp";var NIGHT="/tex/night.webp",CLOUD="/tex/clouds.webp";

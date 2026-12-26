@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#e4i')){var b=document.getElementById('ialb');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()}})
