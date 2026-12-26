@@ -1325,3 +1325,9 @@ footer .fh{font:600 .74rem/1 var(--mono)!important;letter-spacing:.16em;text-tra
 .kgnav{justify-content:flex-end}
 .kgp{border-radius:50%;border-color:rgba(255,255,255,.28);opacity:.8}
 .kgp:hover{opacity:1}
+
+/* Isabel no modo escuro do telemóvel: balões escuros com texto claro (antes ficava texto claro sobre balão claro) */
+html[data-th=dark] .bub{background:#1B2942;color:var(--ink)}
+html[data-th=dark] .m.u .bub{background:#2F72E0;color:#fff}
+html[data-th=dark] .bub a{color:#8DB8F5}
+html[data-th=dark] .ty .bub i{background:#A5AFBE}
