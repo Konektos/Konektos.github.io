@@ -825,9 +825,10 @@ function size(){
  var r=$('stage').getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,W<980?1.25:1.75);
  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  var hh=$('hd').getBoundingClientRect().height;
- if(W<980){R=Math.min(W*.34,H*.2);CX=W/2;CY=hh+10+R}
+ var st=W<980||innerHeight>innerWidth*1.15;/* telemóvel, tablet e tablet grande ao alto: planeta centrado em cima, texto em baixo */
+ if(st){if(W<600){R=Math.min(W*.34,H*.2);CY=hh+10+R}else{R=Math.min(W*.37,H*.27);CY=hh+28+R}CX=W/2}
  else{var tr=$('ht').getBoundingClientRect().right-r.left;R=Math.min(H*.42,W*.27);CX=W*.73;if(CX-R<tr+28){R=Math.max(CX-tr-28,H*.3);CX=Math.max(CX,tr+28+R)}CY=hh+12+R}
- window.KPL={CX:CX,CY:CY,R:R,W:W,H:H,tr:W<980?0:$('ht').getBoundingClientRect().right-r.left};try{dispatchEvent(new Event('kpl'))}catch(e){}
+ window.KPL={CX:CX,CY:CY,R:R,W:W,H:H,st:st,tr:st?0:$('ht').getBoundingClientRect().right-r.left};try{dispatchEvent(new Event('kpl'))}catch(e){}
  GDPR=Math.min(window.devicePixelRatio||1,W<980?1.5:2);if(!GLok)prep();if(run)render(performance.now());
 }
 var FI=30,booted=false,LI=0;function frame(n){if(!run||RM)return;if(!dg&&dv){var dt=Math.min(64,n-(LI||n));DR+=dv*dt;dv*=Math.pow(.92,dt/16);if(Math.abs(dv)<2e-5)dv=0}LI=n;if(n-last>=FI||dg||dv){last=n;var t1=performance.now();render(n);FI=Math.min(220,Math.max(GLok?(W<980?33:20):(W<980?80:30),(performance.now()-t1)*4))}requestAnimationFrame(frame)}

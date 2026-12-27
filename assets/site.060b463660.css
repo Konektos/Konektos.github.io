@@ -1331,3 +1331,11 @@ html[data-th=dark] .bub{background:#1B2942;color:var(--ink)}
 html[data-th=dark] .m.u .bub{background:#2F72E0;color:#fff}
 html[data-th=dark] .bub a{color:#8DB8F5}
 html[data-th=dark] .ty .bub i{background:#A5AFBE}
+
+/* tablets grandes ao alto (iPad Pro, Galaxy Tab): mesma disposição do tablet, planeta em cima e texto em baixo */
+@media (min-width:980px) and (max-aspect-ratio:20/23){#stage{align-items:flex-end!important}.hin{padding-top:0!important;padding-bottom:clamp(2.5rem,6vh,4.5rem)!important}}
+
+/* tablets: preços em duas colunas e botão flutuante «Início» sem tapar o texto */
+@media (min-width:600px) and (max-width:980px){.prp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:860px){.prt tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.prt tr{margin:0}}
+@media (max-width:1279px){#hm{display:none!important}}
